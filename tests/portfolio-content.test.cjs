@@ -12,14 +12,29 @@ assert.ok(registryStart >= 0 && registryEnd > registryStart);
 const { details, resources } = new Function(`${source.slice(registryStart, registryEnd)}
   return { details: DETAILS, resources: DETAIL_RESOURCE_LINKS };`)();
 
+test('award content stays outside the section heading row', () => {
+  const awards = html.match(/<section id="awards"[^>]*>([\s\S]*?)<\/section>/)[1];
+  assert.match(awards, /<\/h2>\s*<\/div>\s*<p class="poster-award">/);
+  const patent = awards.match(/<p class="patent-entry">([\s\S]*?)<\/p>\s*<div class="awards-grid">/)[1];
+  assert.match(patent, /Patent pending.*Co-inventor/);
+  assert.match(patent, /專利申請中.*共同發明人/);
+});
+
 test('PerfRunbench uses the same project card and modal entry as its peers', () => {
   const grid = html.match(/<div class="project-grid">([\s\S]*?)<\/div>\s*<h3 class="subsection-title">/)[1];
   const cards = [...grid.matchAll(/<article\b([^>]*)>([\s\S]*?)<\/article>/g)];
   assert.equal(cards.length, 5);
+  assert.doesNotMatch(grid, /data-project="gem5"/);
+  assert.equal(details.gem5, undefined);
   assert.ok(cards.every(([, attributes]) => /class="project-card"/.test(attributes)));
   const matches = cards.filter(([, attributes]) => /data-project="perfrunbench"/.test(attributes));
   assert.equal(matches.length, 1);
   const [, attributes, body] = matches[0];
+  assert.match(body, /gem5/);
+  for (const lang of ['en', 'zh']) {
+    const experiment = details.perfrunbench[lang].sections.find(section => section.heading.includes('gem5'));
+    assert.match(experiment.bullets.join(' '), /768.*3\.91%.*2\.60%.*5\.37%/);
+  }
   assert.match(attributes, /tabindex="0"/);
   assert.match(attributes, /role="button"/);
   assert.match(attributes, /id="ai-featured"/);
@@ -96,7 +111,7 @@ test('Updated pages load the same script revision and retain valid UTF-8', () =>
     const text = decoder.decode(fs.readFileSync(path.join(root, file)));
     assert.ok(!text.includes('\uFFFD'), file);
     if (file.endsWith('.html')) {
-      assert.match(text, /scripts\.js\?v=project-pages-20261103-r17/);
+      assert.match(text, /scripts\.js\?v=research-20261217/);
       assert.match(text, /styles\.css\?v=snake-size-20261102-r15/);
     }
   }

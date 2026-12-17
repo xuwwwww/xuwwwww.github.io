@@ -58,6 +58,7 @@ function renderPage(id) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;600;700&family=Sora:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../project-pages.css?v=${revision}">
+  <link rel="stylesheet" href="../../research.css?v=20261217">
   <script src="../../project-pages.js?v=${revision}" defer></script>
 </head>
 <body class="lang-en" data-title-en="${escape(title)}" data-title-zh="${escape(project.zh.title)} | Louis 吳定栩">

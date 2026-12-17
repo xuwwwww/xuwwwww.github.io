@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=snake-size-20261102-r15">
+  <link rel="stylesheet" href="research.css?v=20261217">
 
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-3Z41G18VKJ"></script>
@@ -139,7 +140,7 @@
         </article>
         <article class="systems-card">
           <h3>Linux / NVIDIA</h3>
-          <p><span class="lang-en">Combines system, runtime, and GPU profiles on Linux while checking whether each profile helps, stays within noise, or causes a regression.</span><span class="lang-zh-TW">在 Linux 上組合 system、runtime 與 GPU profile，並判斷各設定是有效、落在雜訊範圍內，或造成退步。</span></p>
+          <p><span class="lang-en">Compares system, runtime, and GPU profiles on Linux to identify which combinations improve performance.</span><span class="lang-zh-TW">在 Linux 上比較系統、執行環境與 GPU 設定，找出能提升效能的組合。</span></p>
         </article>
         <article class="systems-card">
           <h3>ArmTune</h3>
@@ -164,7 +165,7 @@
         <article class="mechanism-card">
           <span class="mechanism-step">1</span>
           <h3><span class="lang-en">Inspect and gate</span><span class="lang-zh-TW">檢查與 gate</span></h3>
-          <p><span class="lang-en">Run doctor and host inspection before touching a remote machine or claiming benchmark readiness.</span><span class="lang-zh-TW">先跑 doctor 與 host inspection，再碰遠端主機或宣稱 benchmark ready。</span></p>
+          <p><span class="lang-en">Run doctor and inspect the host to verify the benchmark environment before remote testing.</span><span class="lang-zh-TW">執行 doctor 並檢查主機設定，確認遠端測試環境已就緒。</span></p>
           <pre class="code-block"><code>autotuneai arm doctor --target-config target.json --require-production</code></pre>
         </article>
         <article class="mechanism-card">
@@ -241,8 +242,8 @@
         </article>
       </div>
       <p class="scope-note">
-        <span class="lang-en">Each result belongs to its own host and protocol. Windows/WSL figures use fixed-batch timm sweeps on an RTX 3060 Laptop GPU. Arm figures use one C7g / Graviton3 Arm64 target, Qwen2.5-7B Q4_K_M, pinned llama.cpp source, and fixed measurement protocols. They are not a global optimum or a cross-platform speedup claim.</span>
-        <span class="lang-zh-TW">每組結果只適用於各自的主機與 protocol。Windows/WSL 數據來自 RTX 3060 Laptop GPU 的固定 batch timm sweep；Arm 數據來自單一 C7g / Graviton3 Arm64 主機、Qwen2.5-7B Q4_K_M、固定 llama.cpp source 與量測協定。這些結果不代表全域最佳值，也不能合併成跨平台加速宣稱。</span>
+        <span class="lang-en">Windows/WSL tests used fixed-batch timm sweeps on an RTX 3060 Laptop GPU. Arm tests ran Qwen2.5-7B Q4_K_M on AWS C7g (Graviton3) with a pinned llama.cpp version and a fixed measurement protocol.</span>
+        <span class="lang-zh-TW">Windows/WSL 測試在 RTX 3060 Laptop GPU 上以固定批次大小執行 timm。Arm 測試在 AWS C7g（Graviton3）上執行 Qwen2.5-7B Q4_K_M，並固定 llama.cpp 版本與量測流程。</span>
       </p>
     </section>
 
@@ -346,6 +347,6 @@
     </div>
   </footer>
 
-  <script src="scripts.js?v=project-pages-20261103-r17"></script>
+  <script src="scripts.js?v=research-20261217"></script>
 </body>
 </html>

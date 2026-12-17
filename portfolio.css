@@ -172,7 +172,7 @@ html:has(.portfolio-page) { overflow-x: clip; scroll-padding-top: 0; }
   box-shadow: none;
 }
 .portfolio-page .hero-photo { object-fit: cover; object-position: 52% 20%; border: 0; border-radius: 0; box-shadow: none; height: 100%; }
-.hero-footer { display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 18px 0; border-block: 1px solid var(--border); color: var(--text-3); font-size: 11px; }
+.hero-footer { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 4px 28px; align-items: center; padding: 18px 0; border-block: 1px solid var(--border); color: var(--text-3); font-size: 11px; }
 .hero-footer a { display: flex; align-items: center; gap: 14px; font-weight: 600; white-space: nowrap; }
 .portfolio-page .hero-content { animation: hero-arrive 650ms ease-out both; }
 .portfolio-page .hero-visual { animation: hero-arrive 800ms 100ms ease-out both; }
@@ -309,9 +309,8 @@ html:has(.portfolio-page) { overflow-x: clip; scroll-padding-top: 0; }
   .portfolio-page .hero-actions .btn:last-child { width: auto; }
   .hero-visual { width: min(100%, 280px); justify-self: start; }
   .portfolio-page .hero-photo-wrap { max-width: none; }
-  .hero-footer { align-items: flex-start; font-size: 10px; padding-block: 16px; }
-  .hero-footer > span { max-width: 54%; }
-  .hero-footer a { white-space: normal; gap: 7px; min-height: 30px; }
+  .hero-footer { column-gap: 18px; font-size: 10px; padding-block: 16px; }
+  .hero-footer a { gap: 7px; min-height: 30px; }
   .portfolio-page .card-section { padding: 40px 0; margin: 0; }
   .portfolio-page .section-head { margin-bottom: 24px; }
   .portfolio-page .section-title { font-size: 29px; }

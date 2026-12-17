@@ -11,12 +11,42 @@ let currentLang = 'en';
 
 /* ---------------- Project Detail Registry ---------------- */
 const PROJECTS = {
+  ray: {
+    en: {
+      title: 'Ray Core & Ray Tune', org: 'Open source contributor', period: '2026',
+      summary: 'I worked on the information developers see when a distributed job fails or runs inside a notebook.',
+      sections: [{ heading: 'Contributions', bullets: [
+        'Ray Core merged my change to log the full worker traceback when an actor import fails, with a regression test for missing modules.',
+        'I submitted a Ray Tune fix for progress tables in dark mode that preserves theme-aware headers and striped rows.',
+      ] }],
+    },
+    zh: {
+      title: 'Ray Core 與 Ray Tune', org: '開源貢獻', period: '2026',
+      summary: '我改善了分散式工作失敗時的錯誤資訊，以及在筆記本裡查看任務進度的方式。',
+      sections: [{ heading: '貢獻', bullets: [
+        'Ray Core 已合併我的修改。Actor 匯入失敗時會記錄工作節點的完整錯誤堆疊，並加入缺少模組的回歸測試。',
+        '我為 Ray Tune 提交深色模式的進度表修正，讓表頭跟隨主題，並保留交錯底色。',
+      ] }],
+    },
+  },
+  'course-labs': {
+    en: {
+      title: 'Assembly, FPGA and networking', org: 'Course projects',
+      summary: 'I built an interactive MS-DOS game in x86 assembly and implemented digital designs on FPGA.',
+      sections: [{ heading: 'Network applications', bullets: ['I used .NET to build a TCP group chat application and a real-time multiplayer Reversi game.'] }],
+    },
+    zh: {
+      title: '組合語言、FPGA 與網路程式', org: '課程實作',
+      summary: '我用 x86 組合語言撰寫 MS-DOS 互動遊戲，也在 FPGA 上實作數位電路。',
+      sections: [{ heading: '網路應用', bullets: ['使用 .NET 開發 TCP 群組聊天程式和即時連線黑白棋。'] }],
+    },
+  },
   'perfrunbench': {
     en: {
-      period: '2026',
+      period: 'Dec. 2025 – Present',
       title: 'PerfRunbench',
       org: 'Electrical Engineering · Taiwan Tech',
-      tags: ['Python', 'Benchmarking', 'Linux / WSL', 'ArmTune'],
+      tags: ['Python', 'Benchmarking', 'Linux / WSL', 'ArmTune', 'gem5'],
       summary:
         'A cross-platform framework for running AI workloads under CPU, memory, and GPU limits; comparing reversible system and runtime settings; and producing traceable HTML/JSON reports.',
       sections: [
@@ -29,6 +59,21 @@ const PROJECTS = {
           ],
         },
         {
+          heading: 'CPU contention on AWS Graviton3',
+          bullets: [
+            'Moving competing computation onto separate CPUs cut runnable waiting from 51.23% to 6.01% of traced time. With memory streaming on separate CPUs, waiting stayed low while memory stalls increased.',
+            'Across 36 held-out configurations, a selector using resource measurements improved language model throughput by 14.25% over a rule based on CPU availability.',
+          ],
+        },
+        {
+          heading: 'Follow-up experiment: cache allocation in gem5',
+          bullets: [
+            'When a 32 KiB working set has only 16 KiB of cache, repeated misses can hide reuse. I built a controller that briefly relaxes partition limits and checks each stream’s hit rate and overall throughput before reallocating space.',
+            'I simulated two synthetic request streams sharing a 64 KiB cache. Across 96 workload transitions and 768 simulations, the controller’s geometric mean aggregate throughput was 3.91% higher than with fixed equal partitions (95% bootstrap interval: 2.60% to 5.37%).',
+          ],
+        },
+        { heading: 'IPAS 2026, Busan', bullets: ['Best Poster Award. I presented the conference paper and poster as creator and lead developer of PerfRunbench.'] },
+        {
           heading: 'Project Links',
           links: [
             { label: 'GitHub', url: 'https://github.com/xuwwwww/PerfRunbench' },
@@ -38,10 +83,10 @@ const PROJECTS = {
       ],
     },
     zh: {
-      period: '2026',
+      period: '2025 年 12 月至今',
       title: 'PerfRunbench',
       org: '電機工程系 · 台科大',
-      tags: ['Python', '效能評測', 'Linux / WSL', 'ArmTune'],
+      tags: ['Python', '效能評測', 'Linux / WSL', 'ArmTune', 'gem5'],
       summary:
         '跨平台 AI benchmark 與調校框架，可在 CPU、記憶體與 GPU 限制下執行工作負載，比較可回復的系統與 runtime 設定，並輸出可追溯的 HTML/JSON 報告。',
       sections: [
@@ -53,6 +98,21 @@ const PROJECTS = {
             '支援 Windows/WSL、Linux + NVIDIA GPU 與 Arm 系統；ArmTune 處理 Arm 推論的實測與調校。',
           ],
         },
+        {
+          heading: 'AWS Graviton3 上的 CPU 競爭',
+          bullets: [
+            '把競爭運算移到另一組 CPU 後，就緒等待時間占追蹤時間的比例從 51.23% 降到 6.01%。在另一組 CPU 改跑記憶體串流時，就緒等待仍低，記憶體停滯卻增加了。',
+            '在 36 組保留測試配置中，依資源量測選擇設定的策略，比僅依 CPU 可用量判斷的規則提升了 14.25% 的語言模型吞吐量。',
+          ],
+        },
+        {
+          heading: '延伸實驗：用 gem5 研究快取分配',
+          bullets: [
+            '當 32 KiB 的工作集只分到 16 KiB 快取時，資料可能在再次使用前就被淘汰。我設計的控制器會短暫放寬分區限制，觀察各串流的命中率與整體吞吐量，再決定是否重新分配空間。',
+            '我模擬兩個合成請求串流共用 64 KiB 快取。在 96 種負載轉換、768 次模擬中，控制器的總吞吐量幾何平均比固定均分高 3.91%（bootstrap 95% 信賴區間為 2.60% 至 5.37%）。',
+          ],
+        },
+        { heading: '釜山 IPAS 2026', bullets: ['以 PerfRunbench 創作者與主要開發者身分發表會議論文及海報，獲最佳海報獎。'] },
         {
           heading: '專案連結',
           links: [
@@ -79,6 +139,7 @@ const PROJECTS = {
             'Extended the dual-discriminator DUGAN architecture into MoE-DUGAN for low-dose CT image denoising.',
             'Designed expert routing around image noise characteristics and implemented a Noise Expert module that adapts adversarial-loss weights.',
             'Analyzed image features and loss behavior under different noise conditions to guide the mixture-of-experts training design.',
+            'Presented at the Taiwan Tech CSIE Project Exhibition in December 2025. Advisor: Prof. Hsing-Kuo Pao.',
           ],
         },
         {
@@ -101,6 +162,7 @@ const PROJECTS = {
             '將 dual-discriminator DUGAN 架構延伸為 MoE-DUGAN，用於低劑量 CT 影像去雜訊。',
             '依影像雜訊特性設計 expert routing，並實作可調整對抗 loss 權重的 Noise Expert。',
             '分析不同雜訊條件下的影像特徵與 loss 行為，據此調整 mixture-of-experts 訓練設計。',
+            '指導教授為鮑興國教授，於 2025 年 12 月在台科大資工系專題展發表海報。',
           ],
         },
         {
@@ -130,7 +192,7 @@ const PROJECTS = {
         {
           heading: 'Conference',
           bullets: [
-            'Oral & Poster presentation at the 2025 IPAS Conference (NTUST × Yonsei University).',
+            'First author with Guan-Hong Chen. I gave an oral presentation and presented the poster at IPAS 2025 in Seoul. We also exhibited the poster at Taiwan Tech in December 2025.',
           ],
         },
         {
@@ -157,7 +219,7 @@ const PROJECTS = {
         {
           heading: '會議發表',
           bullets: [
-            '2025 IPAS Conference（國立臺灣科技大學 × 延世大學）口頭與海報發表。',
+            '與陳冠宏共同研究。我以第一作者身分在首爾 IPAS 2025 進行口頭與海報發表，並於同年 12 月在台科大電機系專題展展出海報。',
           ],
         },
         {
@@ -211,7 +273,7 @@ const PROJECTS = {
 
   'atmega-os': {
     en: {
-      period: 'Sep. 2026 – Present',
+      period: '2026 – Present',
       title: 'ATmega OS: AVR Kernel and RV32I Guest Runtime',
       org: 'Independent Project',
       tags: ['AVR C', 'Assembly', 'Preemptive Scheduling', 'UART', 'RV32I'],
@@ -245,7 +307,7 @@ const PROJECTS = {
       ],
     },
     zh: {
-      period: '2026 年 9 月 – 至今',
+      period: '2026 年至今',
       title: 'ATmega OS：AVR 即時核心與 RV32I Guest Runtime',
       org: '個人專案',
       tags: ['AVR C', 'Assembly', '搶先式排程', 'UART', 'RV32I'],
@@ -2612,42 +2674,6 @@ if (bodyElement.classList.contains('portfolio-page')) {
   });
 }
 
-const briefToggle = document.querySelector('.brief-toggle');
-const briefModalBackdrop = document.getElementById('hero-brief-modal');
-const briefModalClose = document.getElementById('brief-modal-close');
-let lastBriefTrigger = null;
-
-function openBriefModal() {
-  if (!briefModalBackdrop) return;
-  lastBriefTrigger = briefToggle;
-  briefModalBackdrop.classList.add('open');
-  briefModalBackdrop.setAttribute('aria-hidden', 'false');
-  bodyElement.classList.add('modal-open');
-  setTimeout(() => briefModalClose?.focus(), 50);
-}
-
-function closeBriefModal() {
-  if (!briefModalBackdrop) return;
-  briefModalBackdrop.classList.remove('open');
-  briefModalBackdrop.setAttribute('aria-hidden', 'true');
-  briefToggle?.setAttribute('aria-expanded', 'false');
-  if (!modalBackdrop || !modalBackdrop.classList.contains('open')) bodyElement.classList.remove('modal-open');
-  if (lastBriefTrigger && typeof lastBriefTrigger.focus === 'function') lastBriefTrigger.focus();
-}
-
-if (briefToggle && briefModalBackdrop) {
-  briefToggle.addEventListener('click', () => {
-    briefToggle.setAttribute('aria-expanded', 'true');
-    openBriefModal();
-  });
-  briefModalClose?.addEventListener('click', closeBriefModal);
-  briefModalBackdrop.addEventListener('click', (event) => {
-    if (event.target === briefModalBackdrop) closeBriefModal();
-  });
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && briefModalBackdrop.classList.contains('open')) closeBriefModal();
-  });
-}
 
 /* ---------------- Project Modal ---------------- */
 const modalBackdrop = document.getElementById('project-modal');

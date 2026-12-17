@@ -12,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;600;700&family=Sora:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=snake-size-20261102-r15">
   <link rel="stylesheet" href="portfolio.css?v=compact-20261101-r4">
+  <link rel="stylesheet" href="research.css?v=20261217">
 
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-3Z41G18VKJ"></script>
@@ -109,19 +110,20 @@
             <span class="school-line lang-zh-TW"><span class="school-logo-frame"><img class="school-logo" src="assets/logos/logo-ntust-official.png" alt="國立臺灣科技大學校徽" loading="lazy"></span>國立臺灣科技大學 (NTUST)</span>
           </p>
           <p class="hero-bio">
-            <span class="lang-en">I build systems close to the hardware: UEFI analysis tools, reproducible performance experiments, an AVR real-time kernel, and cross-platform AI benchmarking. My research also covers radiomics transfer learning and clinical information retrieval.</span>
-            <span class="lang-zh-TW">我專注於貼近硬體的系統開發，包括 UEFI 分析工具、可重現的效能實驗、AVR 即時核心與跨平台 AI benchmark；研究亦涵蓋放射組學遷移學習與臨床資訊檢索。</span>
+            <span class="lang-en">I use Linux traces and gem5 simulations to study how programs share processors, memory and caches, and how to allocate those resources to improve throughput.</span><span class="lang-zh-TW">我用 Linux 排程紀錄與 gem5 模擬研究程式如何共用處理器、記憶體和快取，並探索能提升吞吐量的資源分配方式。</span>
           </p>
 
           <div class="hero-actions">
             <div class="hero-primary-actions">
             <a class="btn btn-primary lang-en" href="https://docs.google.com/document/d/18E1US4zonqrK3UxGrhFF95HDXht13BpsEDOWQPCDpgU/edit" target="_blank" rel="noopener">Curriculum Vitae</a>
             <a class="btn btn-primary lang-zh-TW" href="https://docs.google.com/document/d/18E1US4zonqrK3UxGrhFF95HDXht13BpsEDOWQPCDpgU/edit" target="_blank" rel="noopener">學術履歷</a>
-            <button class="btn btn-secondary brief-toggle" type="button" aria-expanded="false" aria-controls="hero-brief-modal">
-              <span class="lang-en">60-second intro</span>
-              <span class="lang-zh-TW">60 秒自介</span>
-            </button>
             </div>
+            <details class="intro-note">
+              <summary><span class="lang-en">60-second intro</span><span class="lang-zh-TW">60 秒自介</span></summary>
+              <p><span class="lang-en">At AMD, I expected different CPU governors to produce different results. An engineer showed me how a single performance profile could make them behave alike. Since then, I’ve made a habit of asking what actually changed on the machine.</span><span class="lang-zh-TW">在 AMD 實習時，我原以為換了 CPU governor，測試結果就會不同。工程師告訴我，在特定效能設定下，它們的行為可能相同。從那之後，我做實驗總會先問，機器上到底有哪些條件真的改變了？</span></p>
+              <p><span class="lang-en">On AWS Graviton3, I traced how long a language model waited for CPU time. In gem5, I built a cache controller that briefly gives a program more space to see whether it can reuse data.</span><span class="lang-zh-TW">後來我在 AWS Graviton3 上追蹤語言模型等候 CPU 的時間，也在 gem5 裡設計快取控制器，短暫多分配一些空間，觀察程式能否重複利用資料。</span></p>
+              <p><span class="lang-en">At Lenovo, I asked firmware engineers about their debugging routines. Their feedback shaped a web tool that takes them from a boot log to the code and issues behind it.</span><span class="lang-zh-TW">在 Lenovo，我請教韌體工程師平常怎麼除錯，再根據回饋做出網頁工具，讓他們能從開機紀錄直接找到相關程式碼和問題單。</span></p>
+            </details>
             <div class="hero-contact-links">
             <a class="btn btn-ghost copy-trigger"
                href="mailto:louis20030920@gmail.com"
@@ -144,7 +146,7 @@
         </div>
       </div>
       <div class="hero-footer">
-        <span><span class="lang-en">Firmware, performance, and machine learning systems.</span><span class="lang-zh-TW">韌體、效能工程與機器學習系統。</span></span>
+        <span>DingXu Wu · <span class="lang-en">Taipei, Taiwan</span><span class="lang-zh-TW">台灣台北</span></span>
         <a href="#projects"><span class="lang-en">Explore my work</span><span class="lang-zh-TW">看看我的作品</span><svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M8 2v12m-5-5 5 5 5-5" stroke="currentColor" stroke-width="1.4"/></svg></a>
       </div>
     </section>
@@ -158,8 +160,8 @@
           <span class="lang-zh-TW">自我簡介</span>
         </h2>
       </div>
-      <p class="lang-en">I study Electrical Engineering at National Taiwan University of Science and Technology (Taiwan Tech), with a double major in Computer Science and Information Engineering and a minor in Biomedical Engineering. I am most interested in computer systems, performance engineering, systems software, firmware, computer architecture, and machine learning systems.</p>
-      <p class="lang-zh-TW">我主修國立臺灣科技大學電機工程，並雙主修資訊工程、輔系醫學工程。主要興趣是電腦系統、效能工程、系統軟體、韌體、電腦架構與機器學習系統。</p>
+      <p><span class="lang-en">I study electrical engineering and computer science at Taiwan Tech, with a minor in biomedical engineering. My first projects took me from recording muscle activity in the lab to denoising CT images and retrieving diagnoses from clinical narratives.</span><span class="lang-zh-TW">我在台科大雙主修電機和資工，輔系醫工。最早做研究時，我從實驗室裡量測肌電訊號開始，後來做了 CT 影像去雜訊和臨床病歷的診斷檢索。</span></p>
+      <p><span class="lang-en">I now work on computer architecture and systems software. How can a controller tell whether a program needs more cache when its current allocation evicts the data before the program can reuse it? That question drives my work in gem5.</span><span class="lang-zh-TW">現在我主要研究電腦架構和系統軟體。當快取太小，資料還沒被再次使用就遭到淘汰，控制器該怎麼判斷多給一些空間是否有幫助？這是我在 gem5 裡研究的問題。</span></p>
 
       <div class="quick-facts">
         <div class="fact">
@@ -167,8 +169,8 @@
           <span class="fact-label lang-zh-TW">學歷</span>
           <span class="fact-value lang-en">Taiwan Tech · EE + CSIE · BE Minor</span>
           <span class="fact-value lang-zh-TW">台科大 · 電機 + 資工 · 輔系醫工</span>
-          <span class="fact-sub lang-en">GPA 3.77/4.30 · Expected Dec. 2026</span>
-          <span class="fact-sub lang-zh-TW">GPA 3.77/4.30 · 預計 2026 年 12 月畢業</span>
+          <span class="fact-sub lang-en">GPA 3.77/4.30 · Expected June 2027</span>
+          <span class="fact-sub lang-zh-TW">GPA 3.77/4.30 · 預計 2027 年 6 月畢業</span>
         </div>
         <div class="fact">
           <span class="fact-label lang-en">Industry &amp; Research</span>
@@ -217,7 +219,8 @@
             <ul class="bullets">
               <li><span class="lang-en">Built an AI-assisted UEFI trace-analysis system that parses logs exceeding 300,000 lines in about 10–20 seconds and finds relevant source locations within seconds.</span><span class="lang-zh-TW">建立 AI 輔助 UEFI trace 分析系統，可在約 10–20 秒解析超過 30 萬行的 log，並在數秒內找到相關原始碼位置。</span></li>
               <li><span class="lang-en">Linked trace messages to firmware modules, source locations, Jira issues, and commits; split context by module so the built-in AI model could identify likely root causes more accurately.</span><span class="lang-zh-TW">將 trace 訊息連結至韌體模組、原始碼位置、Jira issue 與 commit，並依模組拆分 context，讓內建 AI 模型更準確定位可能的 root cause。</span></li>
-              <li><span class="lang-en">Co-invented a tokenized serial-logging method that reduced repetitive UEFI output and measured logging latency by about 70%; submitted it for internal patent review.</span><span class="lang-zh-TW">共同發明 tokenized serial logging 方法，使重複 UEFI 輸出與量測 logging latency 降低約 70%，並送交公司內部專利審查。</span></li>
+              <li><span class="lang-en">Co-invented a tokenized serial-logging method that reduced repetitive UEFI output and measured logging latency by about 70%. Patent pending.</span><span class="lang-zh-TW">共同發明 tokenized serial logging 方法，使重複 UEFI 輸出與量測 logging latency 降低約 70%。專利申請中。</span></li>
+              <li><span class="lang-en">Built a standalone EFI utility to inspect and edit CMOS on Venice and Genoa platforms. Taught a one-hour session on firmware debugging tools.</span><span class="lang-zh-TW">使用 EDK II 在 Venice 與 Genoa 平台開發獨立的 CMOS 讀寫工具，並為團隊進行一小時的韌體除錯教學。</span></li>
             </ul>
           </div>
         </li>
@@ -248,8 +251,7 @@
           <div class="timeline-content">
             <div class="timeline-head">
               <h3>
-                <span class="lang-en">Research Assistant (AutoML Pipeline)</span>
-                <span class="lang-zh-TW">研究助理（AutoML Pipeline）</span>
+                <span class="lang-en">Research Assistant, Cross-Dataset Radiomics</span><span class="lang-zh-TW">研究助理，跨資料集放射組學</span>
               </h3>
               <span class="time-range">Feb 2026 – Now</span>
             </div>
@@ -259,7 +261,7 @@
             </p>
             <ul class="bullets">
               <li><span class="lang-en">Developed a cross-dataset radiomics transfer framework for an NSTC-funded project by mapping heterogeneous feature names into a shared attribute space and selecting compatible source datasets.</span><span class="lang-zh-TW">參與國科會計畫，將異質放射組學特徵名稱映射到共同屬性空間，並選擇相容的來源資料集，建立跨資料集遷移框架。</span></li>
-              <li><span class="lang-en">Led modeling and evaluation, including cross-anatomy and cross-attribute transfer learning, nested stratified cross-validation, and leakage-safe imbalance handling.</span><span class="lang-zh-TW">負責模型與評估，包括跨部位、跨屬性遷移學習、nested stratified cross-validation，以及避免資料洩漏的不平衡處理。</span></li>
+              <li><span class="lang-en">Led modeling and evaluation for RadiomiX with Prof. Yi-Jui Liu. Tested transfer across anatomical sites and attributes using nested stratified cross-validation, resampling only within training folds.</span><span class="lang-zh-TW">在 Yi-Jui Liu 教授指導下負責 RadiomiX 的建模與評估，以巢狀分層交叉驗證測試跨部位與跨屬性遷移，僅在訓練折內重新取樣。</span></li>
             </ul>
           </div>
         </li>
@@ -282,6 +284,7 @@
               <li><span class="lang-en">Ran and analyzed SPEC CPU, SPEC Java, STREAM, fio, and iPerf benchmarks to isolate CPU, memory, storage, and network bottlenecks.</span><span class="lang-zh-TW">執行並分析 SPEC CPU、SPEC Java、STREAM、fio 與 iPerf，定位 CPU、記憶體、儲存與網路瓶頸。</span></li>
               <li><span class="lang-en">Automated environment setup, batch runs, and data collection with shell scripts while changing one system variable per experiment.</span><span class="lang-zh-TW">以 shell script 自動化環境設定、批次執行與資料收集，並在每次實驗中只調整一項系統變數。</span></li>
               <li><span class="lang-en">Built an internal service that matched equivalent fields across benchmark spreadsheets and generated A/B charts and customer reports.</span><span class="lang-zh-TW">建立內部分析服務，對齊不同 benchmark 試算表中的等價欄位，並產生 A/B 圖表與客戶報告。</span></li>
+              <li><span class="lang-en">Automated hundreds of comparisons across server generations, CPU governors and AMD P-State settings. Taught the performance team how to reproduce the workflow.</span><span class="lang-zh-TW">自動化數百次跨伺服器世代、CPU governor 與 AMD P-State 設定的比較，並向效能團隊示範如何重現實驗。</span></li>
             </ul>
           </div>
         </li>
@@ -304,10 +307,9 @@
       </h3>
 
       <div class="project-grid">
-
         <article id="ai-featured" class="project-card" data-project="perfrunbench" tabindex="0" role="button" data-analytics-section="featured_perfrunbench">
           <div class="project-card-top">
-            <span class="project-period">2026</span>
+            <span class="project-period">2025 – Present</span>
             <span class="project-badge">
               <span class="lang-en">Systems · Benchmarking</span>
               <span class="lang-zh-TW">系統 · 效能評測</span>
@@ -315,18 +317,18 @@
           </div>
           <h4 class="project-title">PerfRunbench</h4>
           <p class="project-org">
-            <span class="lang-en">Electrical Engineering · Taiwan Tech</span>
-            <span class="lang-zh-TW">電機工程系 · 台科大</span>
+            <span class="lang-en">Creator and lead developer · IPAS 2026 Best Poster Award</span><span class="lang-zh-TW">創作者與主要開發者 · IPAS 2026 最佳海報獎</span>
           </p>
           <p class="project-summary">
-            <span class="lang-en">A cross-platform framework for resource-guarded AI workloads, reversible runtime tuning, and reproducible HTML/JSON experiment reports.</span>
-            <span class="lang-zh-TW">跨平台 AI 效能評測框架，支援資源限制、可回復的 runtime 調校，以及可重現的 HTML/JSON 實驗報告。</span>
+            <span class="lang-en">I built a framework to benchmark and tune AI workloads across platforms, then used gem5 to study how cache allocation affects throughput.</span>
+            <span class="lang-zh-TW">我開發了跨平台的 AI 效能評測與調校框架，並用 gem5 模擬快取分配對吞吐量的影響。</span>
           </p>
           <div class="tag-row">
             <span class="tag">Python</span>
             <span class="tag">Benchmarking</span>
             <span class="tag">Linux / WSL</span>
             <span class="tag">ArmTune</span>
+            <span class="tag">gem5</span>
           </div>
           <span class="project-cta">
             <span class="lang-en">View details</span>
@@ -431,7 +433,7 @@
 
         <article class="project-card" data-project="atmega-os" tabindex="0" role="button">
           <div class="project-card-top">
-            <span class="project-period">Sep 2026 – Present</span>
+            <span class="project-period">2026 – Present</span>
             <span class="project-badge">
               <span class="lang-en">Systems · Embedded</span>
               <span class="lang-zh-TW">系統 · 嵌入式</span>
@@ -467,6 +469,14 @@
       </h3>
 
       <div class="mini-grid">
+        <article class="mini-card" data-project="ray" tabindex="0" role="button">
+          <span class="mini-period">2026</span><h4>Ray Core &amp; Ray Tune</h4>
+          <p><span class="lang-en">Worker tracebacks and notebook progress tables.</span><span class="lang-zh-TW">改善工作節點的錯誤追蹤與筆記本進度表。</span></p>
+        </article>
+        <article class="mini-card" data-project="course-labs" tabindex="0" role="button">
+          <span class="mini-period"><span class="lang-en">Coursework</span><span class="lang-zh-TW">課程實作</span></span><h4><span class="lang-en">Assembly, FPGA and networking</span><span class="lang-zh-TW">組合語言、FPGA 與網路程式</span></h4>
+          <p><span class="lang-en">An MS-DOS game, digital circuits and multiplayer Reversi.</span><span class="lang-zh-TW">MS-DOS 遊戲、數位電路與連線黑白棋。</span></p>
+        </article>
         <article class="mini-card" data-project="bci" tabindex="0" role="button">
           <span class="mini-period">2024</span>
           <h4>
@@ -556,6 +566,11 @@
           <span class="lang-zh-TW">獲獎與競賽經歷</span>
         </h2>
       </div>
+      <p class="poster-award"><a href="projects/perfrunbench/"><span class="lang-en">Best Poster Award · IPAS 2026, Busan</span><span class="lang-zh-TW">最佳海報獎 · 2026 年釜山 IPAS 研討會</span></a> / PerfRunbench</p>
+      <p class="patent-entry">
+        <span class="lang-en"><strong>Patent pending</strong> · Tokenized Serial Logging / Co-inventor, Lenovo, 2026</span>
+        <span class="lang-zh-TW"><strong>專利申請中</strong> · Tokenized Serial Logging / 共同發明人，聯想，2026</span>
+      </p>
 
       <div class="awards-grid">
         <div class="awards-column">
@@ -769,8 +784,9 @@
           </h3>
           <ul>
             <li><span class="lang-en">Invited speaker, Taiwan Tech ECE incoming-student and parent orientations <em>(2025, 2026)</em></span><span class="lang-zh-TW">台科大電子系新生與家長說明會受邀講者 <em>(2025、2026)</em></span></li>
-            <li><span class="lang-en">Northern-region student representative for a national English-Medium Instruction program <em>(2026)</em></span><span class="lang-zh-TW">全國 EMI 計畫北區學生代表 <em>(2026)</em></span></li>
-            <li><span class="lang-en">Speaker on engineering English and learning strategies at Taiwan Tech and National Taiwan University of Arts <em>(2025, 2026)</em></span><span class="lang-zh-TW">於台科大與臺灣藝術大學分享工程英語與學習策略 <em>(2025、2026)</em></span></li>
+              <li><span class="lang-en">I stay after orientation to answer questions about double majors, research and internships, and meet students for informal coffee chats.</span><span class="lang-zh-TW">說明會後，我會留下來回答雙主修、研究和實習問題，平時也約學生喝咖啡聊選課與職涯。</span></li>
+              <li><span class="lang-en">As the northern student representative for the national EMI initiative, I spoke to over 50 university and Ministry of Education representatives about practicing English in technical discussions (2026).</span><span class="lang-zh-TW">2026 年擔任全國 EMI 計畫北區學生代表，向 50 多位大學與教育部代表分享學生在技術討論中練習英語的需求。</span></li>
+              <li><span class="lang-en">Led two engineering English workshops at Taiwan Tech and gave talks at National Taiwan University of Arts and National Chin-Yi University of Technology.</span><span class="lang-zh-TW">在台科大舉辦兩場工程英語工作坊，也到臺灣藝術大學和勤益科技大學分享如何用英語介紹專案與探索職涯。</span></li>
           </ul>
         </div>
       </div>
@@ -985,34 +1001,6 @@
     </div>
   </div>
 
-  <!-- 60-second Introduction Modal -->
-  <div class="modal-backdrop brief-modal-backdrop" id="hero-brief-modal" aria-hidden="true">
-    <div class="modal-panel brief-modal-panel" role="dialog" aria-modal="true" aria-labelledby="brief-modal-title">
-      <button class="modal-close" id="brief-modal-close" type="button" aria-label="Close">
-        <span aria-hidden="true">×</span>
-      </button>
-      <div class="modal-scroll">
-        <div class="modal-header">
-          <span class="modal-period">60 SEC</span>
-          <h2 id="brief-modal-title">
-            <span class="lang-en">If you only have 60 seconds</span>
-            <span class="lang-zh-TW">如果你只有 60 秒</span>
-          </h2>
-        </div>
-        <div class="modal-body brief-modal-body">
-          <p>
-            <span class="lang-en">I study Electrical Engineering at Taiwan Tech and double major in Computer Science. I work near the hardware–software boundary: Lenovo server UEFI tools, AMD performance experiments, the PerfRunbench benchmarking framework, and a preemptive AVR kernel. My research includes radiomics transfer learning and clinical retrieval.</span>
-            <span class="lang-zh-TW">我在台科大主修電機並雙主修資工，工作集中在軟硬體交界：Lenovo 伺服器 UEFI 工具、AMD 效能實驗、PerfRunbench benchmark 框架，以及搶先式 AVR 核心；研究則包含放射組學遷移學習與臨床資訊檢索。</span>
-          </p>
-          <div class="brief-modal-facts">
-            <span><strong>EE + CSIE</strong><small class="lang-en">Taiwan Tech double major</small><small class="lang-zh-TW">台科大雙主修</small></span>
-            <span><strong>Firmware</strong><small class="lang-en">Server UEFI tooling</small><small class="lang-zh-TW">伺服器 UEFI 工具</small></span>
-            <span><strong>Systems</strong><small class="lang-en">Performance and embedded work</small><small class="lang-zh-TW">效能與嵌入式系統</small></span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <div class="easter-backdrop" id="easter-egg" aria-hidden="true">
     <div class="easter-panel" role="dialog" aria-modal="true" aria-labelledby="easter-title">
@@ -1060,6 +1048,6 @@
     </div>
   </div>
 
-  <script src="scripts.js?v=project-pages-20261103-r17"></script>
+  <script src="scripts.js?v=research-20261217"></script>
 </body>
 </html>

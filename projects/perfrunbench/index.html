@@ -18,6 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;600;700&family=Sora:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../project-pages.css?v=20261103-r1">
+  <link rel="stylesheet" href="../../research.css?v=20261217">
   <script src="../../project-pages.js?v=20261103-r1" defer></script>
 </head>
 <body class="lang-en" data-title-en="PerfRunbench | Louis Wu" data-title-zh="PerfRunbench | Louis 吳定栩">
@@ -35,7 +36,7 @@
   <main id="project-content" tabindex="-1">
     <article>
       <header class="project-intro">
-        <p class="project-context"><span class="lang-en" lang="en">Research project</span><span class="lang-zh-TW" lang="zh-TW">研究專案</span><span aria-hidden="true">/</span><span class="lang-en" lang="en">2026</span><span class="lang-zh-TW" lang="zh-TW">2026</span></p>
+        <p class="project-context"><span class="lang-en" lang="en">Research project</span><span class="lang-zh-TW" lang="zh-TW">研究專案</span><span aria-hidden="true">/</span><span class="lang-en" lang="en">Dec. 2025 – Present</span><span class="lang-zh-TW" lang="zh-TW">2025 年 12 月至今</span></p>
         <div class="intro-columns">
           <div>
             <h1><span class="lang-en" lang="en">PerfRunbench</span><span class="lang-zh-TW" lang="zh-TW">PerfRunbench</span></h1>
@@ -50,7 +51,7 @@
             </div>
           </div>
         </div>
-        <ul class="project-tags"><li><span class="lang-en" lang="en">Python</span><span class="lang-zh-TW" lang="zh-TW">Python</span></li><li><span class="lang-en" lang="en">Benchmarking</span><span class="lang-zh-TW" lang="zh-TW">效能評測</span></li><li><span class="lang-en" lang="en">Linux / WSL</span><span class="lang-zh-TW" lang="zh-TW">Linux / WSL</span></li><li><span class="lang-en" lang="en">ArmTune</span><span class="lang-zh-TW" lang="zh-TW">ArmTune</span></li></ul>
+        <ul class="project-tags"><li><span class="lang-en" lang="en">Python</span><span class="lang-zh-TW" lang="zh-TW">Python</span></li><li><span class="lang-en" lang="en">Benchmarking</span><span class="lang-zh-TW" lang="zh-TW">效能評測</span></li><li><span class="lang-en" lang="en">Linux / WSL</span><span class="lang-zh-TW" lang="zh-TW">Linux / WSL</span></li><li><span class="lang-en" lang="en">ArmTune</span><span class="lang-zh-TW" lang="zh-TW">ArmTune</span></li><li><span class="lang-en" lang="en">gem5</span><span class="lang-zh-TW" lang="zh-TW">gem5</span></li></ul>
       </header>
       <div class="project-body">
         <div class="project-narrative">
@@ -58,6 +59,18 @@
           <section>
             <h2>Highlights</h2>
             <ul><li>Runs training and inference workloads with resource guards through local, systemd, and Docker executors.</li><li>Compares reversible runtime and host settings on matched workloads, recording output rate, response delay, and search cost.</li><li>Supports Windows/WSL, Linux with NVIDIA GPUs, and Arm systems; ArmTune handles measured Arm inference tuning.</li></ul>
+          </section>
+          <section>
+            <h2>CPU contention on AWS Graviton3</h2>
+            <ul><li>Moving competing computation onto separate CPUs cut runnable waiting from 51.23% to 6.01% of traced time. With memory streaming on separate CPUs, waiting stayed low while memory stalls increased.</li><li>Across 36 held-out configurations, a selector using resource measurements improved language model throughput by 14.25% over a rule based on CPU availability.</li></ul>
+          </section>
+          <section>
+            <h2>Follow-up experiment: cache allocation in gem5</h2>
+            <ul><li>When a 32 KiB working set has only 16 KiB of cache, repeated misses can hide reuse. I built a controller that briefly relaxes partition limits and checks each stream’s hit rate and overall throughput before reallocating space.</li><li>I simulated two synthetic request streams sharing a 64 KiB cache. Across 96 workload transitions and 768 simulations, the controller’s geometric mean aggregate throughput was 3.91% higher than with fixed equal partitions (95% bootstrap interval: 2.60% to 5.37%).</li></ul>
+          </section>
+          <section>
+            <h2>IPAS 2026, Busan</h2>
+            <ul><li>Best Poster Award. I presented the conference paper and poster as creator and lead developer of PerfRunbench.</li></ul>
           </section>
           <section>
             <h2>Project Links</h2>
@@ -68,6 +81,18 @@
           <section>
             <h2>專案重點</h2>
             <ul><li>透過 local、systemd 與 Docker executor，在資源限制下執行訓練與推論工作負載。</li><li>以相同工作負載比較可回復的 runtime 與主機設定，記錄輸出速率、回應延遲與搜尋成本。</li><li>支援 Windows/WSL、Linux + NVIDIA GPU 與 Arm 系統；ArmTune 處理 Arm 推論的實測與調校。</li></ul>
+          </section>
+          <section>
+            <h2>AWS Graviton3 上的 CPU 競爭</h2>
+            <ul><li>把競爭運算移到另一組 CPU 後，就緒等待時間占追蹤時間的比例從 51.23% 降到 6.01%。在另一組 CPU 改跑記憶體串流時，就緒等待仍低，記憶體停滯卻增加了。</li><li>在 36 組保留測試配置中，依資源量測選擇設定的策略，比僅依 CPU 可用量判斷的規則提升了 14.25% 的語言模型吞吐量。</li></ul>
+          </section>
+          <section>
+            <h2>延伸實驗：用 gem5 研究快取分配</h2>
+            <ul><li>當 32 KiB 的工作集只分到 16 KiB 快取時，資料可能在再次使用前就被淘汰。我設計的控制器會短暫放寬分區限制，觀察各串流的命中率與整體吞吐量，再決定是否重新分配空間。</li><li>我模擬兩個合成請求串流共用 64 KiB 快取。在 96 種負載轉換、768 次模擬中，控制器的總吞吐量幾何平均比固定均分高 3.91%（bootstrap 95% 信賴區間為 2.60% 至 5.37%）。</li></ul>
+          </section>
+          <section>
+            <h2>釜山 IPAS 2026</h2>
+            <ul><li>以 PerfRunbench 創作者與主要開發者身分發表會議論文及海報，獲最佳海報獎。</li></ul>
           </section>
           <section>
             <h2>專案連結</h2>
